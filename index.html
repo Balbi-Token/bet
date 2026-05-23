@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PartiuBet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+body{
+    background:
+        linear-gradient(135deg, #0a0a0a 0%, #0b1020 40%, #1a1a2e 70%, #0f0f1e 100%),
+        radial-gradient(circle at 25% 30%, rgba(255, 215, 0, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 75% 70%, rgba(255, 215, 0, 0.07) 0%, transparent 50%);
+    background-size: 200% 200%, 300% 300%, 280% 280%;
+    animation: subtleBackground 40s ease infinite;
+    color:white;
+    min-height:100vh;
+    padding:20px;
+    position: relative;
+}
+/* Animação discreta no fundo */
+@keyframes subtleBackground {
+    0% { background-position: 0% 50%, 0% 50%, 100% 50%; }
+    50% { background-position: 100% 50%, 100% 50%, 0% 50%; }
+    100% { background-position: 0% 50%, 0% 50%, 100% 50%; }
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.025) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+/* Container */
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+/* HEADER - Centralizado */
+.header{
+    background:#000000cc;
+    border:1px solid #FFD700;
+    border-radius:28px;
+    padding:20px;
+    display:flex;
+    justify-content:center;     /* Centralizado */
+    align-items:center;
+    margin-bottom:30px;
+    backdrop-filter:blur(10px);
+    box-shadow: 0 0 30px rgba(255,215,0,.08);
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+.logo img{
+    width:130px;           /* Aumentado ligeiramente */
+    max-width:100%;
+    height:auto;
+    border-radius:16px;
+}
+.logo h1{
+    font-size:2.4rem;
+    background: linear-gradient(135deg, #FFD700, #FFAA00);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.logo small{
+    color:#FFD700;
+    font-weight:700;
+    font-size:.95rem;
+}
+/* BOTÕES */
+.btn{
+    background:#FFD700;
+    color:black;
+    border:none;
+    padding:13px 26px;
+    border-radius:40px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.25s;
+    font-size:1rem;
+    white-space: nowrap;
+    margin-top: auto;
+}
+.btn:hover{
+    transform:scale(1.05);
+}
+/* HERO */
+.hero{
+    background: linear-gradient(90deg, rgba(10,15,35,.95), rgba(5,5,5,.85));
+    border-radius:28px;
+    padding:50px;
+    margin-bottom:35px;
+    border-left:6px solid #FFD700;
+    position:relative;
+    overflow:hidden;
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    right:-80px;
+    top:-80px;
+    width:350px;
+    height:350px;
+    background: radial-gradient(rgba(255,215,0,.12), transparent 70%);
+}
+.hero h2{
+    color:#FFD700;
+    margin-bottom:18px;
+    font-size:2rem;
+    position:relative;
+    z-index:2;
+}
+.hero p{
+    color:#ddd;
+    line-height:1.8;
+    max-width:700px;
+    font-size:1.08rem;
+    position:relative;
+    z-index:2;
+}
+/* GRID */
+.games-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:20px;
+}
+/* CARD */
+.game-card{
+    background: linear-gradient(180deg, #060b18, #050505);
+    border:1px solid #2b2b2b;
+    border-radius:24px;
+    padding:20px;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.game-card:hover{
+    border-color:#FFD700;
+    transform:translateY(-6px);
+    box-shadow: 0 18px 40px rgba(255,215,0,.12);
+}
+.badge{
+    position:absolute;
+    top:14px;
+    left:0;
+    background:#d10000;
+    color:white;
+    padding:6px 15px;
+    border-radius:0 18px 18px 0;
+    font-size:.72rem;
+    font-weight:800;
+}
+.game-icon{
+    font-size:3.4rem;
+    margin-bottom:14px;
+}
+.game-card h3{
+    color:#FFD700;
+    margin-bottom:10px;
+    font-size:1.75rem;
+}
+.game-card p{
+    color:#ddd;
+    margin-bottom:18px;
+    line-height:1.65;
+    min-height:88px;
+    font-size:0.96rem;
+}
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:18px;
+}
+.tag{
+    background:#111827;
+    border:1px solid #2b2b2b;
+    padding:6px 11px;
+    border-radius:30px;
+    font-size:.83rem;
+    color:#eee;
+}
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:50px 20px;
+    color:#888;
+    margin-top:40px;
+    border-top:1px solid #222;
+}
+.footer-icons{
+    margin-top:18px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+.footer-icons div{
+    background:#0f0f0f;
+    border:1px solid #222;
+    padding:10px 18px;
+    border-radius:30px;
+}
+/* Responsividade */
+@media(max-width:768px){
+    .header{
+        padding:18px;
+    }
+    .hero{
+        padding:40px 25px;
+    }
+    .hero h2{
+        font-size:1.75rem;
+    }
+    .logo img{
+        width:110px;
+    }
+    .logo h1{
+        font-size:2rem;
+    }
+}
+@media(max-width:480px){
+    body{
+        padding:15px;
+    }
+    .games-grid{
+        grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+        gap:18px;
+    }
+    .game-card{
+        padding:18px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <img src="https://raw.githubusercontent.com/Balbi-Token/bet/main/ChatGPT%20Image%2023%20de%20mai.%20de%202026%2C%2010_52_28.png">
+            <div>
+                <h1>PartiuBet</h1>
+                <small>🔥 Até 96% de chance de ganhar</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h2>🔥 As Melhores Plataformas em Um Só Lugar</h2>
+        <p>
+            Reunimos as principais e mais consolidadas casas de apostas e cassinos do mercado em uma única plataforma.
+            Acesse as melhores opções com bônus exclusivos, alta confiabilidade, saques rápidos e experiência premium.
+        </p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="games-grid">
+        <div class="game-card">
+            <div class="badge">PREMIUM</div>
+            <div class="game-icon">🟡</div>
+            <h3>96A.COM</h3>
+            <p>Olá, eu estou jogando no 96A.COM, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🎁 Bônus Exclusivos</div>
+                <div class="tag">⚡ Saque Rápido</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://96a44.com/?pid=2072618591')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">TOP</div>
+            <div class="game-icon">🟢</div>
+            <h3>68D.COM</h3>
+            <p>Olá, eu estou jogando no 68D.COM, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">💎 Cashback</div>
+                <div class="tag">⚡ Pix Instantâneo</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://68d66.com/?pid=4123173275')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">TRENDING</div>
+            <div class="game-icon">🟠</div>
+            <h3>57WINZ1.COM</h3>
+            <p>Compartilhe a diversão e torne-se um milionário!</p>
+            <div class="tags">
+                <div class="tag">📈 Jogos ao Vivo</div>
+                <div class="tag">⭐ Alta Performance</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://57winz1.com/?pid=602140069')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">NOVO</div>
+            <div class="game-icon">🟩</div>
+            <h3>75C.COM</h3>
+            <p>Olá, eu estou jogando no 75C.COM, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🏆 Bônus VIP</div>
+                <div class="tag">🛡 Segurança Total</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://75cc1234567.com/?pid=3386132308')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">HOT</div>
+            <div class="game-icon">🔥</div>
+            <h3>8EEE45.VIP</h3>
+            <p>Olá, eu estou jogando no 8EEE45.VIP, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🎰 Cassino Ao Vivo</div>
+                <div class="tag">⚡ Saque Rápido</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://8eee45.vip/?pid=4428873644')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">PREMIUM</div>
+            <div class="game-icon">🔴</div>
+            <h3>RR6604.COM</h3>
+            <p>Olá, eu estou jogando no RR6604.COM, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">💰 Apostas Esportivas</div>
+                <div class="tag">📈 Odds Altas</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://rr6604.com/?pid=4635080662')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">NEW</div>
+            <div class="game-icon">🟣</div>
+            <h3>AJAJBET5.COM</h3>
+            <p>Olá, eu estou jogando no AJAJBET5.COM, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🎁 Bônus de Boas-Vindas</div>
+                <div class="tag">🔒 Seguro</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://ajajbet5.com?a=63603076')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">BINGO</div>
+            <div class="game-icon">🎲</div>
+            <h3>7000BINGO.COM</h3>
+            <p>Olá, eu estou jogando no 7000BINGO.COM, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🏆 Bingo e Loteria</div>
+                <div class="tag">💎 Prêmios Diários</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://7000bingo.com/?pid=2469787236')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">HOT</div>
+            <div class="game-icon">⭐</div>
+            <h3>KQKQ.SPACE</h3>
+            <p>Olá, eu estou jogando no KQKQ.SPACE, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🎁 Bônus Exclusivos</div>
+                <div class="tag">⚡ Saque Instantâneo</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://kqkq.space/?a=yljwss72')">🎮 Jogar Agora</button>
+        </div>
+
+        <div class="game-card">
+            <div class="badge">NEW</div>
+            <div class="game-icon">🔥</div>
+            <h3>QFQF.INK</h3>
+            <p>Olá, eu estou jogando no QFQF.INK, venha jogar comigo e ganhar dinheiro de verdade!</p>
+            <div class="tags">
+                <div class="tag">🎰 Cassino Ao Vivo</div>
+                <div class="tag">💎 Melhores Odds</div>
+            </div>
+            <button class="btn" onclick="openAffiliate('https://qfqf.ink/?a=05fcvvdq')">🎮 Jogar Agora</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>© 2026 PartiuBet</div>
+        <div class="footer-icons">
+            <div>🛡 Seguro</div>
+            <div>⚡ Pagamentos Rápidos</div>
+            <div>🎧 Suporte 24/7</div>
+        </div>
+    </footer>
+</div>
+
+<script>
+function openAffiliate(link){
+    window.open(link, "_blank");
+}
+</script>
+</body>
+</html>
